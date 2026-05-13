@@ -36,9 +36,11 @@ func main() {
 		return
 	}
 
-	go device.ScanDeviceHandler(connPool)
 	http.HandleFunc("/api/add", func(w http.ResponseWriter, r *http.Request) {
 		device.SaveDeviceHandler(w, r, connPool)
+	})
+	http.HandleFunc("/api/device", func(w http.ResponseWriter, r *http.Request) {
+		device.GetDevices(w, r, connPool)
 	})
 	fmt.Println("Starting server on port :9090.....")
 	log.Fatal(http.ListenAndServe(":9090", nil))
